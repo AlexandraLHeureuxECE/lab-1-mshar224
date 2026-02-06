@@ -1,0 +1,33 @@
+.themeToggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.themeBtn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, opacity 120ms ease;
+}
+
+.themeBtn:hover {
+  border-color: var(--borderHover);
+}
+
+.themeBtn.active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.themeBtn:active {
+  opacity: 0.9;
+}

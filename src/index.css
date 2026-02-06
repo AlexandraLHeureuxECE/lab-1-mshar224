@@ -1,9 +1,24 @@
+/* Base (Light) theme variables */
 :root {
-  color-scheme: dark;
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --panel: #f9fafb;
+  --square: #ffffff;
+
+  --text: #111827;
+  --muted: #6b7280;
+
+  --border: #e5e7eb;
+  --borderHover: #cbd5e1;
+
+  --accent: #2563eb;
+  --win: #16a34a;
+
+  --shadow: rgba(0, 0, 0, 0.12);
+
+  color-scheme: light;
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
     Arial, "Apple Color Emoji", "Segoe UI Emoji";
-  background: #030712;
-  color: #e5e7eb;
 }
 
 * {
@@ -12,4 +27,55 @@
 
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Explicit Dark theme override */
+:root[data-theme="dark"] {
+  --bg: #030712;
+  --card: #111827;
+  --panel: #0b1220;
+  --square: #0b1220;
+
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+
+  --border: #1f2937;
+  --borderHover: #6b7280;
+
+  --accent: #2563eb;
+  --win: #22c55e;
+
+  --shadow: rgba(0, 0, 0, 0.35);
+
+  color-scheme: dark;
+}
+
+/* Explicit Light theme override (optional but keeps things consistent) */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* System mode: if no data-theme is set, follow OS preference */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #030712;
+    --card: #111827;
+    --panel: #0b1220;
+    --square: #0b1220;
+
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+
+    --border: #1f2937;
+    --borderHover: #6b7280;
+
+    --accent: #2563eb;
+    --win: #22c55e;
+
+    --shadow: rgba(0, 0, 0, 0.35);
+
+    color-scheme: dark;
+  }
 }

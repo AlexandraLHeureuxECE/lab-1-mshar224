@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from "react";
 import "./App.css";
+import { useTheme } from "./hooks/useTheme";
+import ThemeToggle from "./components/ThemeToggle";
 
 function calculateWinner(squares) {
   const lines = [
@@ -23,6 +25,8 @@ function calculateWinner(squares) {
 }
 
 export default function App() {
+  const { mode, setMode } = useTheme();
+
   const [squares, setSquares] = useState(Array(9).fill(null));
   const [xIsNext, setXIsNext] = useState(true);
 
@@ -49,12 +53,20 @@ export default function App() {
     setXIsNext(true);
   }
 
+  const isFreshBoard = squares.every((s) => s === null);
+
   return (
     <div className="page">
       <div className="card">
         <header className="header">
-          <h1 className="title">Tic-Tac-Toe</h1>
-          <p className="subtitle">Two players, same device</p>
+          <div>
+            <h1 className="title">Tic-Tac-Toe</h1>
+            <p className="subtitle">Two players, same device</p>
+          </div>
+
+          <div className="headerRight">
+            <ThemeToggle mode={mode} setMode={setMode} />
+          </div>
         </header>
 
         <div className="status" aria-live="polite">
@@ -88,16 +100,14 @@ export default function App() {
             type="button"
             className="btn btnPrimary"
             onClick={restartGame}
-            disabled={!winner && !isDraw && squares.every((s) => s === null)}
+            disabled={!winner && !isDraw && isFreshBoard}
             title="Starts a fresh game without refreshing the page"
           >
             New game
           </button>
         </div>
 
-        <footer className="hint">
-          Tip: X always starts after a restart.
-        </footer>
+        <footer className="hint">Tip: X always starts after a restart.</footer>
       </div>
     </div>
   );
